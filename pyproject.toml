@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-router"
+version = "0.1.0"
+description = "Intelligent LLM routing — score prompt complexity and send to the cheapest capable model"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["llm", "routing", "openai", "anthropic", "cost-optimization", "ai", "gpt", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov"]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+
+[project.scripts]
+llm-router = "llm_router.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llm_router*"]
